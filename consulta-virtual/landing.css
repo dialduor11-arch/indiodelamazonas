@@ -13,7 +13,7 @@ a{color:inherit}
 .cabecera{padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
 .idioma{font-weight:600;padding:10px 4px}
 .cabecera img{height:52px;width:auto}
-.hero{background:radial-gradient(90% 90% at 80% 60%,#3a2a8c 0%,var(--indigo) 55%,var(--noche) 100%);overflow:hidden}
+.hero{background:radial-gradient(32% 42% at 82% 58%,rgba(86,64,190,.32) 0%,rgba(86,64,190,0) 100%),#0e0b20;overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}
 .hero-txt{padding:32px 0 72px;align-self:center}
 h1{font-size:clamp(2.6rem,6.4vw,4.6rem);margin-bottom:1.1rem}
