@@ -116,7 +116,7 @@ If you are in the United States, tell us what you are going through and book a s
 
 </div>
 
-<div class="hero-img"><video class="hero-video" src="/consulta-virtual/indio-video.mp4" poster="/consulta-virtual/indio-video-poster.webp" width="540" height="960" autoplay muted loop playsinline controls preload="auto" aria-label="Video of Indio del Amazonas introducing the spiritual consultation">Your browser cannot play this video.</video></div>
+<div class="hero-img"><div class="video-wrap"><video class="hero-video" src="/consulta-virtual/indio-video.mp4" poster="/consulta-virtual/indio-video-poster.webp" width="540" height="960" autoplay muted loop playsinline controls preload="auto" aria-label="Video of Indio del Amazonas introducing the spiritual consultation">Your browser cannot play this video.</video><button type="button" class="btn-sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tap to listen</span></button></div></div>
 
 </div>
 </div>
@@ -314,6 +314,20 @@ For adults 18 and over. In an emergency, call 911. If you are in emotional crisi
     window.addEventListener(ev,function(){ if(v.paused) intentar(); },{once:true,passive:true});
   });
   document.addEventListener('visibilitychange',function(){ if(!document.hidden&&v.paused) intentar(); });
+})();
+</script>
+<script>
+(function(){
+  var v=document.querySelector('.hero-video'),b=document.querySelector('.btn-sonido');
+  if(!v||!b) return;
+  function ocultar(){ b.hidden=true; }
+  b.addEventListener('click',function(){
+    v.currentTime=0; v.muted=false; v.volume=1;
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    ocultar();
+    window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'video_sonido'});
+  });
+  v.addEventListener('volumechange',function(){ if(!v.muted) ocultar(); });
 })();
 </script>
 </body>
