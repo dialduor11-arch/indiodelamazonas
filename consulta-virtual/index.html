@@ -60,8 +60,9 @@ document.addEventListener('click', function(e) {
 <!-- End Google Tag Manager (noscript) -->
 <header class="barra"><div class="ancho barra-in">
 <a href="https://indiodelamazonas.com/" class="marca"><img src="assets/logo.webp" alt="Indio del Amazonas" width="520" height="188"></a>
-<nav aria-label="Secciones"><a href="#consulta">La consulta</a><a href="#pasos">Cómo agendar</a><a href="#quien">Quién te atiende</a><a href="#preguntas">Preguntas</a></nav>
+<nav id="menu-secciones" aria-label="Secciones"><a href="#consulta">La consulta</a><a href="#pasos">Cómo agendar</a><a href="#quien">Quién te atiende</a><a href="#preguntas">Preguntas</a></nav>
 <a class="idioma" href="https://indiodelamazonas.com/en/virtual-consultation/" lang="en" hreflang="en">English</a>
+<button type="button" class="menu-btn" aria-controls="menu-secciones" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button>
 </div></header>
 
 <section class="hero"><div class="ancho hero-grid">
@@ -197,6 +198,21 @@ document.addEventListener('click', function(e) {
     window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'video_sonido'});
   });
   v.addEventListener('volumechange',function(){ if(!v.muted) ocultar(); });
+})();
+</script>
+<script>
+(function(){
+  var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-secciones');
+  if(!b||!n) return;
+  function cerrar(){ n.classList.remove('abierto'); b.setAttribute('aria-expanded','false'); b.setAttribute('aria-label','Abrir menú'); }
+  b.addEventListener('click',function(){
+    var abierto=n.classList.toggle('abierto');
+    b.setAttribute('aria-expanded',abierto?'true':'false');
+    b.setAttribute('aria-label',abierto?'Cerrar menú':'Abrir menú');
+  });
+  n.addEventListener('click',function(e){ if(e.target.closest('a')) cerrar(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') cerrar(); });
+  document.addEventListener('click',function(e){ if(!e.target.closest('.barra')) cerrar(); });
 })();
 </script>
 </body></html>
