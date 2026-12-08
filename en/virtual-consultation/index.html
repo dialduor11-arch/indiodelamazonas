@@ -6,11 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/consulta-virtual/landing.css">
+<link rel="preload" href="/consulta-virtual/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/consulta-virtual/fonts/gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/consulta-virtual/indio-video-poster.webp" as="image" fetchpriority="high">
+<style id="css-landing">@font-face{font-family:"Figtree";src:url(/consulta-virtual/fonts/figtree.woff2) format("woff2");font-weight:300 900;font-style:normal;font-display:swap}@font-face{font-family:"Gloock";src:url(/consulta-virtual/fonts/gloock.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}:root{--noche:#120e22;--indigo:#1f1748;--hueso:#f3ecdc;--tinta:#1a1430;--maiz:#f2b928;--achiote:#d9442b;--selva:#22a36f;--suave:#cfc7dc;--display:"Gloock","Didot",Georgia,serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}body{margin:0;background:var(--noche);color:var(--hueso);font:400 1.0625rem/1.6 var(--body)}img{display:block;max-width:100%;height:auto}h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.1;margin:0}h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1.25rem}h3{font-size:1.45rem;margin-bottom:.4rem}p{margin:0 0 1rem;max-width:62ch}a{color:inherit}:focus-visible{outline:3px solid var(--maiz);outline-offset:3px}.ancho{width:min(1080px,100%);margin:0 auto;padding:0 20px}html{scroll-padding-top:92px}.barra{position:sticky;top:0;z-index:4;background:rgba(14,11,32,.97);border-bottom:1px solid rgba(243,236,220,.08)}.cabecera{padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px}.idioma{font-weight:600;padding:10px 4px}.cabecera img{height:52px;width:auto}.barra nav{display:flex;gap:24px;margin-left:auto;font-size:.95rem}.barra nav a{text-decoration:none;color:var(--suave)}.barra nav a:hover{color:var(--hueso)}.menu-btn{display:none;align-items:center;gap:9px;height:44px;padding:0 14px 0 12px;border:1px solid rgba(243,236,220,.28);border-radius:999px;background:transparent;color:var(--hueso);font:600 .95rem/1 var(--body);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s,border-color .2s,color .2s}.menu-btn:hover{border-color:var(--hueso)}.menu-ico{position:relative;display:block;width:18px;height:12px}.menu-ico i{position:absolute;left:0;width:100%;height:2px;border-radius:2px;background:currentColor;transition:transform .22s ease,opacity .15s ease}.menu-ico i:nth-child(1){top:0}.menu-ico i:nth-child(2){top:5px}.menu-ico i:nth-child(3){top:10px}.menu-btn[aria-expanded="true"]{background:var(--maiz);border-color:var(--maiz);color:var(--noche)}.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(1){transform:translateY(5px) rotate(45deg)}.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(2){opacity:0}.menu-btn[aria-expanded="true"] .menu-ico i:nth-child(3){transform:translateY(-5px) rotate(-45deg)}@media (max-width:900px){.barra nav{position:absolute;top:100%;left:0;right:0;z-index:2;flex-direction:column;gap:0;margin:0;padding:6px 20px 14px;background:#0e0b20;border-bottom:1px solid rgba(243,236,220,.12);box-shadow:0 18px 30px rgba(0,0,0,.4);visibility:hidden;opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease,visibility 0s linear .2s}.barra nav.abierto{visibility:visible;opacity:1;transform:none;transition:opacity .2s ease,transform .2s ease,visibility 0s}.barra nav a{display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 4px;font-size:1.1rem;font-weight:500;color:var(--hueso);border-bottom:1px solid rgba(243,236,220,.1)}.barra nav a::after{content:"";width:8px;height:8px;border-top:2px solid var(--maiz);border-right:2px solid var(--maiz);transform:rotate(45deg);margin-right:6px}.barra nav a:last-child{border-bottom:0}.barra nav a:hover,.barra nav a:active{color:var(--maiz)}.barra.menu-abierto::after{content:"";position:absolute;left:0;right:0;top:100%;height:100vh;background:rgba(5,4,12,.55)}.cabecera{gap:12px}.idioma{margin-left:auto;padding:8px 12px;border:1px solid rgba(243,236,220,.25);border-radius:999px;text-decoration:none;font-size:.95rem}.menu-btn{display:inline-flex}}@media (max-width:600px){.cabecera img{height:38px}html{scroll-padding-top:76px}}.hero{background:radial-gradient(32% 42% at 82% 58%,rgba(86,64,190,.32) 0%,rgba(86,64,190,0) 100%),#0e0b20;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:end}.hero-txt{padding:32px 0 72px;align-self:center}h1{font-size:clamp(2.6rem,6.4vw,4.6rem);margin-bottom:1.1rem}.lead{font-size:1.2rem;color:var(--hueso)}.btn{display:inline-block;background:var(--maiz);color:var(--tinta);font-weight:600;font-size:1.1rem;text-decoration:none;padding:15px 26px;border-radius:999px;text-align:center}.btn:hover{background:#ffd04f}.btn-wa{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#08291a}.btn-wa:hover{background:#1ebe5b}.btn-wa svg{width:24px;height:24px;flex:none;fill:currentColor}.video-wrap{position:relative;width:min(100%,400px);margin:0 auto 48px}.hero-video{display:block;width:100%;height:auto;border-radius:20px;background:#000;box-shadow:0 0 0 1px rgba(243,236,220,.12)}.btn-sonido{position:absolute;top:16px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border:0;border-radius:999px;background:rgba(14,11,32,.82);color:#fff;font:600 1rem/1 var(--body);cursor:pointer;white-space:nowrap;box-shadow:0 4px 18px rgba(0,0,0,.35)}.btn-sonido:hover{background:rgba(14,11,32,.95)}.btn-sonido svg{width:22px;height:22px;fill:currentColor;flex:none}.btn-sonido[hidden]{display:none}.bajo-btn{font-size:.95rem;color:var(--suave);margin:.8rem 0 0}.chaquira{height:28px;background:linear-gradient(135deg,var(--maiz) 25%,transparent 25%) 0 0/28px 28px,linear-gradient(225deg,var(--maiz) 25%,transparent 25%) 0 0/28px 28px,linear-gradient(315deg,var(--selva) 25%,transparent 25%) 14px 0/28px 28px,linear-gradient(45deg,var(--selva) 25%,transparent 25%) 14px 0/28px 28px,var(--achiote)}.precio{background:var(--maiz);color:var(--tinta);padding:56px 0}.precio-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}.cifra{font-family:var(--display);font-size:clamp(5rem,15vw,9.5rem);line-height:.9}.cifra small{display:block;font:500 1.1rem/1.3 var(--body);margin-top:.7rem}.precio ul{list-style:none;margin:0;padding:0;font-size:1.15rem}.precio li{padding:.75rem 0;border-top:2px solid rgba(26,20,48,.25)}.precio li:first-child{border-top:0}.seccion{padding:72px 0}.claro{background:var(--hueso);color:var(--tinta)}.pasos{list-style:none;counter-reset:p;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.pasos li{counter-increment:p}.pasos li::before{content:counter(p);display:block;font-family:var(--display);font-size:3rem;line-height:1;color:var(--achiote);margin-bottom:.5rem}.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}.quien{display:grid;grid-template-columns:1fr 1fr;gap:48px}.ficha{font-style:normal;border-left:4px solid var(--selva);padding-left:20px}.ficha strong{display:block}details{border-top:1px solid rgba(26,20,48,.25);padding:14px 0}details:last-of-type{border-bottom:1px solid rgba(26,20,48,.25)}summary{cursor:pointer;font-weight:600;font-size:1.1rem}details p{margin:.6rem 0 .2rem}.aviso{font-size:1rem}.cierre{text-align:left}footer{padding:32px 0 110px;font-size:.95rem;color:var(--suave)}footer a{margin-right:18px}.fijo{display:none}.legal{padding:40px 0 80px}.legal h1{font-size:clamp(2.2rem,6vw,3.2rem)}.legal h2{font-size:1.5rem;margin:2rem 0 .6rem}.legal li{margin-bottom:.5rem;max-width:62ch}@media (max-width:760px){.hero-grid,.precio-grid,.quien{grid-template-columns:1fr}.hero-txt{padding:12px 0 8px}.hero-img{width:min(340px,86%);margin:8px auto 0}.video-wrap{margin-bottom:28px}.precio-grid{gap:24px}.pasos,.temas{grid-template-columns:1fr;gap:28px}.seccion{padding:52px 0}.hero-txt .btn{display:none}.fijo{display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--noche);border-top:1px solid rgba(243,236,220,.2)}.fijo .btn{display:block}.fijo .btn-wa{display:flex}}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.menu-btn,.menu-ico i,.barra nav{transition:none!important}}</style>
 
+<!-- Señal Global Privacy Control (GPC): si el navegador la envía, se desactiva la publicidad personalizada de Google en esa visita. Debe ir antes de Google Tag Manager. No envía eventos. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+(function(){
+  if (navigator.globalPrivacyControl !== true) return;
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  gtag('set', 'ads_data_redaction', true);
+})();
+</script>
 <!-- Google Tag Manager -->
 <script>
 (function(w,d,s,l,i){
@@ -61,14 +71,14 @@
 
 <title>Spiritual consultation by video call | Indio del Amazonas</title>
 
-<meta name="description" content="Spiritual consultation by video call for people in the United States. US$50 for 30 minutes. Book on WhatsApp with Indio del Amazonas.">
+<meta name="description" content="Spiritual consultation in Spanish by video call for people in the United States. US$50 for 30 minutes. Book on WhatsApp with Indio del Amazonas.">
 
 <link rel="canonical" href="https://indiodelamazonas.com/en/virtual-consultation/">
 <link rel="alternate" hreflang="en" href="https://indiodelamazonas.com/en/virtual-consultation/">
 <link rel="alternate" hreflang="es" href="https://indiodelamazonas.com/consulta-virtual/">
 
 <meta property="og:title" content="Spiritual consultation by video call">
-<meta property="og:description" content="US$50 per consultation. Book on WhatsApp.">
+<meta property="og:description" content="In Spanish. US$50 for 30 minutes. Book on WhatsApp.">
 <meta property="og:image" content="https://indiodelamazonas.com/og-image.jpg">
 <meta property="og:url" content="https://indiodelamazonas.com/en/virtual-consultation/">
 <meta property="og:type" content="website">
@@ -90,15 +100,17 @@ title="Google Tag Manager">
 </noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<section class="hero">
-<div class="ancho">
-
-<header class="cabecera">
-<a href="/">
+<header class="barra"><div class="ancho cabecera">
+<a href="/" class="marca">
 <img src="/consulta-virtual/logo.webp" alt="Indio del Amazonas" width="520" height="188">
 </a>
+<nav id="menu-secciones" aria-label="Sections"><a href="#consultation">The consultation</a><a href="#book">How to book</a><a href="#who">Who will see you</a><a href="#faq">Questions</a></nav>
 <a class="idioma" href="/consulta-virtual/" lang="es" hreflang="es">Español</a>
-</header>
+<button type="button" class="menu-btn" aria-controls="menu-secciones" aria-expanded="false"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-txt">Menu</span></button>
+</div></header>
+
+<section class="hero">
+<div class="ancho">
 
 <div class="hero-grid">
 
@@ -112,11 +124,11 @@ If you are in the United States, tell us what you are going through and book a s
 
 <a class="btn btn-wa" data-origen="hero" href="https://wa.me/573122018934?text=Hello%2C%20I%20would%20like%20to%20book%20a%20virtual%20consultation.%20(US-G1-EN)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>Message us on WhatsApp</span></a>
 
-<p class="bajo-btn">The consultation, your spiritual journey and our support for just US$50.</p>
+<p class="bajo-btn">Virtual spiritual guidance and support consultation: US$50 for 30 minutes. Payment is made after availability, the appointment date, and the person providing the consultation have been confirmed.</p>
 
 </div>
 
-<div class="hero-img"><div class="video-wrap"><video class="hero-video" src="/consulta-virtual/indio-video.mp4" poster="/consulta-virtual/indio-video-poster.webp" width="540" height="960" autoplay muted loop playsinline controls preload="auto" aria-label="Video of Indio del Amazonas introducing the spiritual consultation">Your browser cannot play this video.</video><button type="button" class="btn-sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tap to listen</span></button></div></div>
+<div class="hero-img"><div class="video-wrap"><video class="hero-video" src="/consulta-virtual/indio-video.mp4" poster="/consulta-virtual/indio-video-poster.webp" width="540" height="960" autoplay muted loop playsinline controls preload="metadata" aria-label="Video of Indio del Amazonas introducing the spiritual consultation">Your browser cannot play this video.</video><button type="button" class="btn-sonido"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Tap to listen</span></button></div></div>
 
 </div>
 </div>
@@ -126,24 +138,24 @@ If you are in the United States, tell us what you are going through and book a s
 
 <main>
 
-<section class="precio" aria-label="Price">
+<section class="precio" id="consultation" aria-label="Price">
 <div class="ancho precio-grid">
 
 <p class="cifra">
 US$50
-<small>One-time payment for your virtual consultation</small>
+<small>One-time payment for your 30-minute virtual consultation</small>
 </p>
 
 <ul>
-<li><strong>You only pay for the consultation if we can help you.</strong></li>
-<li>We see clients Monday to Sunday from 8:00 a.m. Colombia time.</li>
-<li>We accept PayPal, Western Union or a direct transfer to our company savings account in Colombia.</li>
+<li><strong>We review your case first.</strong> If our spiritual guidance is not suited to what you are looking for, we tell you and you are not charged. This review does not guarantee any result.</li>
+<li>We see clients Monday to Sunday, 8:00 a.m. to 10:00 p.m. Colombia time.</li>
+<li>We accept PayPal, Western Union, MoneyGram or a direct transfer to our company savings account in Colombia.</li>
 </ul>
 
 </div>
 </section>
 
-<section class="seccion">
+<section class="seccion" id="book">
 <div class="ancho">
 
 <h2>How do I book?</h2>
@@ -152,17 +164,27 @@ US$50
 
 <li>
 <h3>Message us on WhatsApp</h3>
-<p>Tell us what is troubling you so we can guide you better.</p>
+<p>Tell us what you are going through. Share only what you want to.</p>
 </li>
 
 <li>
-<h3>Book your appointment</h3>
-<p>Agree on the day and time of your consultation.</p>
+<h3>We talk about what you are looking for</h3>
+<p>We check whether our spiritual guidance is suited to what you need. If it is not, we tell you and you are not charged.</p>
+</li>
+
+<li>
+<h3>We confirm the details</h3>
+<p>We confirm who will see you, availability and the date, with the time in your city.</p>
+</li>
+
+<li>
+<h3>You pay and we book</h3>
+<p>You pay the US$50 and your virtual consultation is booked.</p>
 </li>
 
 <li>
 <h3>Receive your consultation</h3>
-<p>Your appointment will be a WhatsApp call or video call.</p>
+<p>Your 30-minute session is a WhatsApp video call or call, as agreed.</p>
 </li>
 
 </ol>
@@ -173,38 +195,39 @@ US$50
 <div class="ancho">
 
 <h2>What can you ask about?</h2>
-<p>Personal, relationship, financial and spiritual problems, and support when you are going through an illness.</p>
+<p>Spiritual guidance on personal, relationship, financial and spiritual matters. This is not a medical or psychological service: it does not diagnose, prevent or treat illness and does not replace care from medical or mental health professionals.</p>
 
 <div class="temas">
 
 <article>
 <h3>Spiritual cleansing</h3>
-<p>A remote cleansing of body and aura, guided in the tradition of the rainforest.</p>
+<p>Spiritual guidance based on traditional Amazonian practices, provided remotely.</p>
 </article>
 
 <article>
 <h3>Spiritual support</h3>
-<p>Spiritual support when you are going through an illness or ailment, alongside your doctor's care.</p>
+<p>A space to be heard and receive spiritual guidance in difficult times, based on traditional Amazonian practices.</p>
 </article>
 
 <article>
 <h3>Love life</h3>
-<p>Spiritual guidance to rekindle the love in your relationship.</p>
+<p>Spiritual guidance to reflect on your love life and relationships.</p>
 </article>
 
 </div>
 </div>
 </section>
 
-<section class="seccion">
+<section class="seccion" id="who">
 <div class="ancho quien">
 
 <div>
 <h2>Who will see you?</h2>
 
 <p>
-Indio del Amazonas is a traditional medicine guide from the Ticuna community of Leticia, Colombia, with 55 years of work with plants, vines and roots.
+Indio del Amazonas is a spiritual guide from the Ticuna community of Leticia, Colombia, with 55 years of experience in Amazonian spiritual traditions and practices.
 </p>
+<p>Consultations are provided by him or his secretary, and we tell you before the session who will see you.</p>
 
 
 </div>
@@ -213,7 +236,8 @@ Indio del Amazonas is a traditional medicine guide from the Ticuna community of 
 
 <strong>Indio del Amazonas S.A.S.</strong>
 Cl. 44 #22-15, Calarcá, Quindío, Colombia<br>
-WhatsApp: +57 312 201 8934<br><br>
+WhatsApp: +57 312 201 8934<br>
+Monday to Sunday, 8:00 a.m. to 10:00 p.m. (Colombia time)<br><br>
 
 <a href="https://www.tiktok.com/@indiodelamazonasoficial" target="_blank" rel="noopener">TikTok</a>,
 <a href="https://www.instagram.com/indiodelamazonasoficial" target="_blank" rel="noopener">Instagram</a>,
@@ -226,7 +250,7 @@ and
 </div>
 </section>
 
-<section class="seccion claro">
+<section class="seccion claro" id="faq">
 <div class="ancho">
 
 <h2>Frequently asked questions</h2>
@@ -237,8 +261,13 @@ and
 </details>
 
 <details>
+<summary>How long is the consultation?</summary>
+<p>30 minutes, by WhatsApp call or video call.</p>
+</details>
+
+<details>
 <summary>When can I book?</summary>
-<p>Monday to Sunday, from 8:00 a.m. Colombia time. When you book, we confirm the time in your city.</p>
+<p>Monday to Sunday, 8:00 a.m. to 10:00 p.m. Colombia time. When you book, we confirm the time in your city.</p>
 </details>
 
 <details>
@@ -248,7 +277,7 @@ and
 
 <details>
 <summary>How do I pay?</summary>
-<p>By PayPal, Western Union or a direct transfer to our company savings account in Colombia. Before charging you, we review your case on WhatsApp: if we cannot help you, we do not charge you. We send you the payment details once your session is agreed. The sender pays any transfer fees.</p>
+<p>By PayPal, Western Union, MoneyGram or a direct transfer to our company savings account in Colombia. Before charging you, we review your case on WhatsApp to check whether our spiritual guidance is suited to what you need. If it is not, we tell you and you are not charged. We send you the payment details after availability, the date and the person who will see you have been confirmed. The sender pays any transfer fees.</p>
 </details>
 
 <details>
@@ -263,7 +292,7 @@ and
 
 <details>
 <summary>Does this replace a doctor or psychologist?</summary>
-<p>No. This is spiritual and wellness support. It does not diagnose or treat illness. Do not stop any medical treatment because of this consultation.</p>
+<p>No. This is spiritual and wellness support, not a medical or psychological service. It does not diagnose, prevent or treat illness. If you have a health problem, see a professional, and do not stop any treatment because of this consultation.</p>
 </details>
 
 </div>
@@ -280,6 +309,7 @@ and
 
 <p class="aviso" style="margin-top:2rem">
 For adults 18 and over. In an emergency, call 911. If you are in emotional crisis, call or text 988.
+Before you share any sensitive information, we will ask for your express consent on WhatsApp. See our <a href="/en/privacy/">privacy policy</a>.
 </p>
 
 </div>
@@ -294,6 +324,7 @@ For adults 18 and over. In an emergency, call 911. If you are in emotional crisi
 
 <a href="/en/virtual-consultation/terms/">Terms and refunds</a>
 <a href="/en/privacy/">Privacy</a>
+<a href="/en/privacy/#us-choices">Do Not Sell or Share My Personal Information</a>
 <a href="/consulta-virtual/" lang="es" hreflang="es">Español</a>
 
 </div>
@@ -328,6 +359,22 @@ For adults 18 and over. In an emergency, call 911. If you are in emotional crisi
     window.dataLayer=window.dataLayer||[]; window.dataLayer.push({event:'video_sonido'});
   });
   v.addEventListener('volumechange',function(){ if(!v.muted) ocultar(); });
+})();
+</script>
+<script>
+/* Mobile menu. Sends nothing to GTM. */
+(function(){
+  var b=document.querySelector('.menu-btn'),n=document.getElementById('menu-secciones'),h=document.querySelector('.barra'),t=b&&b.querySelector('.menu-txt');
+  if(!b||!n) return;
+  function abierto(){ return n.classList.contains('abierto'); }
+  function abrir(){ n.classList.add('abierto'); h.classList.add('menu-abierto'); b.setAttribute('aria-expanded','true'); t.textContent='Close'; }
+  function cerrar(foco){ if(!abierto()) return; n.classList.remove('abierto'); h.classList.remove('menu-abierto'); b.setAttribute('aria-expanded','false'); t.textContent='Menu'; if(foco) b.focus(); }
+  b.addEventListener('click',function(){ abierto() ? cerrar(false) : abrir(); });
+  n.addEventListener('click',function(e){ if(e.target.closest('a')) cerrar(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') cerrar(true); });
+  document.addEventListener('click',function(e){ if(!e.target.closest('#menu-secciones,.menu-btn')) cerrar(false); });
+  n.addEventListener('focusout',function(e){ if(e.relatedTarget&&!n.contains(e.relatedTarget)&&e.relatedTarget!==b) cerrar(false); });
+  window.addEventListener('resize',function(){ if(window.innerWidth>900) cerrar(false); });
 })();
 </script>
 </body>
