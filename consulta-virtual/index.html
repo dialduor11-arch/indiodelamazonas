@@ -244,4 +244,43 @@ document.addEventListener('click', function(e) {
   window.addEventListener('resize',function(){ if(window.innerWidth>900) cerrar(false); });
 })();
 </script>
+<script>
+/* Código de referencia para medir consultas pagadas en Google Ads.
+   Guarda el identificador del clic del anuncio (gclid/gbraid/wbraid) junto a un código corto
+   que viaja en el mensaje de WhatsApp. No guarda nombre, teléfono ni mensajes. */
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbxqhGN4JCFXGKLuN3nESjBl_1u79yGq54W6bSru7I4mmrmR4syay_LpwmD68vLp-NZz8Q/exec';
+  var KEY='ida_ref', DIAS=90;
+  function qs(n){ var m=location.search.match(new RegExp('[?&]'+n+'=([^&#]*)')); return m?decodeURIComponent(m[1]).slice(0,200):''; }
+  var d={}; try{ d=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ d={}; }
+  if(d.t&&Date.now()-d.t>DIAS*864e5) d={};
+  var g=qs('gclid'),gb=qs('gbraid'),wb=qs('wbraid');
+  if(g||gb||wb){ d.gclid=g; d.gbraid=gb; d.wbraid=wb; d.t=Date.now(); }
+  if(!d.ref){
+    var c='ABCDEFGHJKMNPQRSTUVWXYZ23456789',s='',a=new Uint32Array(5),i;
+    if(window.crypto&&crypto.getRandomValues) crypto.getRandomValues(a); else for(i=0;i<5;i++) a[i]=Math.floor(Math.random()*4e9);
+    for(i=0;i<5;i++) s+=c.charAt(a[i]%c.length);
+    d.ref=s; if(!d.t) d.t=Date.now();
+  }
+  try{ localStorage.setItem(KEY,JSON.stringify(d)); }catch(e){}
+  if(!ENDPOINT) return;
+  var links=document.querySelectorAll('a[href*="wa.me/"]');
+  Array.prototype.forEach.call(links,function(a){
+    try{
+      var u=new URL(a.href), t=u.searchParams.get('text')||'';
+      if(t.indexOf('ref '+d.ref)<0){
+        t=/\)\s*$/.test(t) ? t.replace(/\)\s*$/,' · ref '+d.ref+')') : (t+' (ref '+d.ref+')');
+        a.href=u.origin+u.pathname+'?text='+encodeURIComponent(t);
+      }
+    }catch(e){}
+    a.addEventListener('click',function(){
+      var p=JSON.stringify({ref:d.ref,gclid:d.gclid||'',gbraid:d.gbraid||'',wbraid:d.wbraid||'',pagina:location.pathname,boton:a.getAttribute('data-origen')||''});
+      try{
+        if(navigator.sendBeacon) navigator.sendBeacon(ENDPOINT,new Blob([p],{type:'text/plain'}));
+        else fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,body:p});
+      }catch(e){}
+    });
+  });
+})();
+</script>
 </body></html>
