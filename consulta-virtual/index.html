@@ -249,7 +249,7 @@ document.addEventListener('click', function(e) {
    Guarda el identificador del clic del anuncio (gclid/gbraid/wbraid) junto a un código corto
    que viaja en el mensaje de WhatsApp. No guarda nombre, teléfono ni mensajes. */
 (function(){
-  var ENDPOINT='';
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbxqhGN4JCFXGKLuN3nESjBl_1u79yGq54W6bSru7I4mmrmR4syay_LpwmD68vLp-NZz8Q/exec';
   var KEY='ida_ref', DIAS=90;
   function qs(n){ var m=location.search.match(new RegExp('[?&]'+n+'=([^&#]*)')); return m?decodeURIComponent(m[1]).slice(0,200):''; }
   var d={}; try{ d=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ d={}; }
