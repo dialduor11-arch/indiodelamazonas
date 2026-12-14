@@ -3,6 +3,23 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Tráfico interno: abre cualquier página con ?interno=1 una vez en cada navegador del equipo para que Analytics marque esas visitas como internas (traffic_type=internal) y no cuenten como contactos; ?interno=0 lo quita. Debe ir antes de Google Tag Manager. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+(function(){
+  try{
+    var q=new URLSearchParams(location.search).get('interno');
+    if(q==='1') localStorage.setItem('ida_interno','1');
+    if(q==='0') localStorage.removeItem('ida_interno');
+    if(localStorage.getItem('ida_interno')!=='1') return;
+  }catch(e){ return; }
+  window.__idaInterno=true;
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('set',{traffic_type:'internal'});
+})();
+</script>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://www.google-analytics.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -412,6 +429,7 @@ Before you share any sensitive information, we will ask for your express consent
       }
     }catch(e){}
     a.addEventListener('click',function(){
+      if(window.__idaInterno) return;
       var p=JSON.stringify({ref:d.ref,gclid:d.gclid||'',gbraid:d.gbraid||'',wbraid:d.wbraid||'',pagina:location.pathname,boton:a.getAttribute('data-origen')||''});
       try{
         if(navigator.sendBeacon) navigator.sendBeacon(ENDPOINT,new Blob([p],{type:'text/plain'}));

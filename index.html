@@ -2,6 +2,23 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- Tráfico interno: abre cualquier página con ?interno=1 una vez en cada navegador del equipo para que Analytics marque esas visitas como internas (traffic_type=internal) y no cuenten como contactos; ?interno=0 lo quita. Debe ir antes de Google Tag Manager. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+(function(){
+  try{
+    var q=new URLSearchParams(location.search).get('interno');
+    if(q==='1') localStorage.setItem('ida_interno','1');
+    if(q==='0') localStorage.removeItem('ida_interno');
+    if(localStorage.getItem('ida_interno')!=='1') return;
+  }catch(e){ return; }
+  window.__idaInterno=true;
+  function gtag(){ window.dataLayer.push(arguments); }
+  gtag('set',{traffic_type:'internal'});
+})();
+</script>
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<link rel="preconnect" href="https://www.google-analytics.com">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-WGWQJXWX');</script>
